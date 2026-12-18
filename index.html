@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9e9e6">
+  <meta name="description" content="Maria Stefanie Celine Dela Salde - System Researcher, UI/UX Designer, Multimedia Creator, and Student Leader. Explore research, design, creative work, and leadership.">
+  <title>Stefanie Dela Salde | System Researcher, UI/UX Designer, Multimedia Creator &amp; Student Leader</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23eeede7'/%3E%3Ctext x='12' y='74' font-size='75' font-family='Georgia' fill='%23212120'%3Es.%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css"><script src="content.js" defer></script><script src="app.js" defer></script><script src="fluid.js" defer></script><script src="effects.js" defer></script>
+</head>
+<body>
+  <canvas id="ink" class="page-ink" aria-hidden="true"></canvas>
+  <svg id="liquid-cursor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><filter id="cursor-liquid" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="soft"/><feColorMatrix in="soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -8"/></filter></defs><g fill="#fff" filter="url(#cursor-liquid)"><circle r="0"/><circle r="0"/><circle r="0"/><circle r="0"/><circle r="0"/><circle r="0"/><circle r="0"/></g></svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header" id="top">
+    <a class="wordmark" href="#top" aria-label="Stefanie Dela Salde, home">STEFANIE<br>DELA SALDE<span class="brand-dot">.</span></a>
+    <button class="menu-button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#play">Play</a><a href="#contact">Contact</a><button id="motion" role="switch" aria-checked="true">Motion <span class="switch-track"></span></button></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-type"><p class="eyebrow">Maria Stefanie Celine Dela Salde</p><h1 id="hero-title" class="sr-only">System Researcher, UI/UX Designer, Multimedia Creator, and Student Leader</h1><div id="role-stage" aria-hidden="true"><span class="role-line">SYSTEM</span><span class="role-line second">RESEARCHER</span></div><p class="role-static-list" hidden>System Researcher / UI/UX Designer / Multimedia Creator / Student Leader</p></div>
+      <div class="hero-bottom"><p>Understanding people.<br>Moving ideas forward.</p><span class="ink-hint">Move to stir the ink. Click to leave a mark.</span><a class="scroll-link" href="#intro">Explore the portfolio <span class="scroll-line"></span></a></div>
+    </section>
+    <section id="intro" class="intro section-space"><span class="eyebrow section-label">A people-first perspective</span><p>Built from <em>curiosity.</em><br>Shaped by <em>purpose.</em></p><div class="intro-bottom"><span class="asterisk" aria-hidden="true">✳</span><p>Curiosity is where I begin, and purpose is what guides me forward. I find meaning in understanding complex systems, uncovering possibilities, and bringing thoughtful ideas to life through technology and design. Every project is an opportunity to learn, create, and contribute something that extends beyond the screen.</p></div></section>
+    <section id="work" class="work section-space" aria-labelledby="work-title">
+      <div class="section-heading"><h2 id="work-title">Selected work & explorations</h2><span class="eyebrow">Ideas into practice</span></div>
+      <div class="work-toolbar"><div class="filters" role="group" aria-label="Filter projects"><button class="active" data-filter="all" aria-pressed="true">All <sup>4</sup></button><button data-filter="research" aria-pressed="false">UX research <sup>2</sup></button><button data-filter="multimedia" aria-pressed="false">Multimedia Creator <sup>1</sup></button><button data-filter="leadership" aria-pressed="false">Leadership <sup>1</sup></button></div><p>Projects, leadership & selected concepts</p></div>
+      <div id="projects" class="projects"></div>
+      <p id="filter-status" class="sr-only" aria-live="polite"></p>
+    </section>
+    <div class="discipline-strip" aria-label="System Researcher, UI/UX Designer, Multimedia Creator, Student Leader"><div>SYSTEM RESEARCHER <span>&#10035;</span> UI/UX DESIGNER <span>&#10035;</span> MULTIMEDIA CREATOR <span>&#10035;</span> STUDENT LEADER</div></div>
+    <section id="about" class="about section-space" aria-labelledby="about-title"><div class="about-left"><span class="eyebrow">A little about me</span><h2 id="about-title">Curiosity first.<br><em>People always.</em></h2><div class="monogram-art" role="img" aria-label="Abstract typographic portrait with the initials S D S"><span class="orbit one"></span><span class="orbit two"></span><span class="orbit three"></span><span class="monogram">s<span>d</span>s.</span><small>A WORK IN PROGRESS. ALWAYS.</small></div></div><div class="about-copy"><span class="eyebrow">Hello, I’m Stefanie.</span><h3>Maria Stefanie Celine<br>Dela Salde</h3><p>I am a System Researcher, UI/UX Designer, Multimedia Creator, and Student Leader. My work brings together thoughtful research, purposeful design, creative storytelling, and collaboration.</p><p>This is a space for the questions I explore, the ideas I develop, and the work I want to put into the world.</p><div class="focus-list"><span>What I care about</span><p>Human-centered thinking</p><p>Clear, considered communication</p><p>Collaboration with purpose</p></div><a class="text-link" href="mailto:stefaniedelasalde@gmail.com">Start a conversation</a></div></section>
+    <section id="play" class="play section-space" aria-labelledby="play-title"><div class="play-heading"><div><span class="eyebrow">A little room for curiosity</span><h2 id="play-title">Think less.<br><em>Play a little.</em></h2></div><p>Some ideas start with a question.<br>Others start with a scribble.<br><span>Draw something here. See where it goes.</span></p></div><div class="drawing-wrap"><canvas id="drawing" aria-label="Interactive drawing canvas. Drag to draw." tabindex="0"></canvas><div class="drawing-caption" aria-hidden="true">There’s no wrong way to begin.</div><div class="drawing-controls"><div role="group" aria-label="Ink color"><button class="color active" data-color="#242523" aria-label="Black ink" aria-pressed="true"></button><button class="color sage" data-color="#788270" aria-label="Sage ink" aria-pressed="false"></button><button class="color rust" data-color="#b5684b" aria-label="Terracotta ink" aria-pressed="false"></button></div><button id="clear-drawing">Start again</button></div></div></section>
+    <section id="contact" class="contact section-space" aria-labelledby="contact-title"><div class="contact-top"><span class="eyebrow">A conversation is a good place to start.</span><a href="#top">Back to top</a></div><h2 id="contact-title">LET’S<br><em>CONNECT.</em></h2><div class="contact-bottom"><div><span class="eyebrow">For ideas, projects & good conversations</span><a class="email" href="mailto:stefaniedelasalde@gmail.com">stefaniedelasalde@gmail.com</a><button id="copy-email">Copy email</button><span id="copy-status" role="status"></span></div><p>SYSTEM RESEARCHER<br>UI/UX DESIGNER<br>MULTIMEDIA CREATOR<br>STUDENT LEADER</p></div></section>
+  </main>
+  <footer><span>© <span id="year">2026</span> Maria Stefanie Celine Dela Salde</span><span>Made with curiosity & intention.</span></footer>
+  <button class="theme-button" id="theme" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-orb"></span><span class="sun" aria-hidden="true">☼</span></button>
+  <dialog id="case-dialog" aria-labelledby="case-title"><button class="close-dialog" aria-label="Close case study">Close <span aria-hidden="true">×</span></button><div id="case-content"></div></dialog>
+</body></html>

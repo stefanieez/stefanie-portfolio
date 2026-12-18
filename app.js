@@ -1,0 +1,66 @@
+const $ = s => document.querySelector(s);
+const email = 'stefaniedelasalde@gmail.com';
+const artworks = {
+energy:`<div class="art-copy"><span class="small-title">HomeEnergy</span><h3>A little clarity.<br>A better everyday.</h3><p>Turning everyday energy data into something that makes sense.</p></div><div class="mock-dashboard" aria-hidden="true"><aside class="mock-sidebar"><b class="mock-logo">homeenergy.</b><span>Overview</span><span>Energy usage</span><span>Insights</span><span>Your home</span></aside><div class="mock-main"><div class="mock-top"><span>Your home, at a glance</span><span>November</span></div><h4>A clearer picture of your energy.</h4><div class="mock-metrics"><div>This month<strong>248 kWh</strong></div><div>Compared to last month<strong>−12.4%</strong></div></div><p class="chart-label">Your week in energy</p><div class="chart">${[40,55,43,70,54,82,65,45,68,40,53,72,56,60].map(n=>`<b style="height:${n}%"></b>`).join('')}</div></div></div>`,
+leadership:`<div class="poster" aria-hidden="true"><small>A SHARED DIRECTION</small><h4>Better,<br>together.</h4><div class="poster-star">✳</div><span>LISTEN. CONNECT. MAKE IT HAPPEN.</span></div>`,
+journey:`<div class="research-note" aria-hidden="true">A little less searching.<br><em>A little more finding.</em></div><div class="phone" aria-hidden="true"><span class="phone-brand">somewhere.</span><p>MAKE ROOM FOR SOMETHING NEW</p><h4>Your next<br>little escape.</h4><div class="phone-landscape"></div><p>A slower kind of weekend.</p><div class="phone-pill">Explore places</div></div>`
+};
+function captionMarkup(p,index=0){
+  return '<div class="carousel-caption" aria-live="polite" aria-atomic="true">'+p.photos.map((photo,i)=>'<div class="caption-panel '+(i===index?'is-active':'')+'" data-caption-index="'+i+'" aria-hidden="'+(i!==index)+'"><h4>'+photo.caption+'</h4>'+(photo.subtitle?'<div class="slide-subtitle">'+photo.subtitle+'</div>':'')+'<p>'+photo.description+'</p></div>').join('')+'</div>';
+}
+function photoMarkup(p) {
+  const photo=p.photos[0],multiple=p.photos.length>1;
+  return '<section class="photo-carousel '+(multiple?'':'single-slide')+'" data-carousel="'+p.id+'" data-slide-index="0" role="region" aria-roledescription="carousel" aria-label="'+p.category+' photos"><div class="carousel-image"><button class="photo-open" data-photo="'+p.id+'" data-photo-index="0" aria-label="Enlarge '+photo.caption+'"><img src="'+photo.src+'" alt="'+photo.alt+'" width="'+photo.width+'" height="'+photo.height+'" loading="lazy" decoding="async"></button></div><div class="carousel-copy"><span class="eyebrow">'+p.category+'</span>'+captionMarkup(p)+''+(multiple?'<div class="carousel-controls"><button class="slide-arrow" data-slide-step="-1" aria-label="Previous leadership photo"><span aria-hidden="true">&#8592;</span></button><span class="slide-counter" aria-live="polite">1 / '+p.photos.length+'</span><button class="slide-arrow" data-slide-step="1" aria-label="Next leadership photo"><span aria-hidden="true">&#8594;</span></button></div>':'')+'</div></section>';
+}
+function stepCarousel(carousel,step){
+  const p=window.portfolioProjects.find(p=>p.id===carousel.dataset.carousel);
+  const index=(Number(carousel.dataset.slideIndex)+step+p.photos.length)%p.photos.length,photo=p.photos[index];
+  carousel.dataset.slideIndex=String(index);
+  const image=carousel.querySelector('img'),button=carousel.querySelector('[data-photo]');
+  image.src=photo.src;image.alt=photo.alt;image.width=photo.width;image.height=photo.height;
+  button.dataset.photoIndex=String(index);button.setAttribute('aria-label','Enlarge '+photo.caption);
+  carousel.querySelectorAll('[data-caption-index]').forEach(panel=>{const active=Number(panel.dataset.captionIndex)===index;panel.classList.toggle('is-active',active);panel.setAttribute('aria-hidden',String(!active));});
+  carousel.querySelector('.slide-counter').textContent=(index+1)+' / '+p.photos.length;
+  if(!document.documentElement.classList.contains('no-motion')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    image.getAnimations().forEach(a=>a.cancel());image.animate([{opacity:.25},{opacity:1}],{duration:280,easing:'ease-out'});
+  }
+}
+$('#projects').innerHTML = window.portfolioProjects.map(p=>{
+  const gallery=Array.isArray(p.photos),label=gallery?'View photos':'Explore the concept';
+  const visual=gallery?photoMarkup(p):'<button class="project-art '+(p.art==='journey'?'research-art':'')+'" data-project="'+p.id+'" aria-label="Open sample case study: '+p.title+'">'+artworks[p.art]+'</button>';
+  return '<article class="project '+(gallery?'photo-project ':'')+(gallery&&p.photos.length>1?'leadership-project':'')+'" data-category="'+p.filter+'">'+visual+'<div class="project-info"><div><h3>'+p.title+'</h3><p>'+p.description+'</p></div><span class="category">'+p.category+'</span></div><div class="project-meta"><span>'+(gallery?(p.photos.length===1?'Short film':p.photos.length+' leadership photos'):'Illustrative concept · Sample case study')+'</span><button data-project="'+p.id+'">'+label+'</button></div></article>';
+}).join('');
+$('#projects').addEventListener('click',e=>{const button=e.target.closest('[data-slide-step]');if(button)stepCarousel(button.closest('[data-carousel]'),Number(button.dataset.slideStep));});
+$('#projects').addEventListener('keydown',e=>{const carousel=e.target.closest('[data-carousel]');if(!carousel||!carousel.querySelector('[data-slide-step]'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();stepCarousel(carousel,e.key==='ArrowRight'?1:-1);}});
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',b===btn)});let count=0;document.querySelectorAll('.project').forEach(p=>{p.hidden=btn.dataset.filter!=='all'&&p.dataset.category!==btn.dataset.filter;if(!p.hidden)count++});$('#filter-status').textContent=`Showing ${count} ${count===1?'project':'projects'}`;}));
+let lastProjectButton;
+let galleryProject=null,galleryIndex=0;
+function renderGalleryPhoto(){
+  const p=galleryProject,photo=p.photos[galleryIndex];
+  $('#case-dialog').classList.add('photo-dialog');
+  $('#case-content').innerHTML='<span class="case-label">'+p.category+'</span><h2 class="case-title" id="case-title">'+p.title+'</h2><figure class="gallery-photo"><img src="'+photo.src+'" alt="'+photo.alt+'" width="'+photo.width+'" height="'+photo.height+'"><figcaption>'+captionMarkup(p,galleryIndex)+'</figcaption></figure><div class="gallery-controls">'+(p.photos.length>1?'<button data-gallery-step="-1" aria-label="Previous photo"><span aria-hidden="true">&#8592;</span></button><span role="status">'+(galleryIndex+1)+' / '+p.photos.length+'</span><button data-gallery-step="1" aria-label="Next photo"><span aria-hidden="true">&#8594;</span></button>':'')+'<a href="'+photo.src+'" target="_blank" rel="noopener">Open full-size image</a></div>';
+}
+function openProject(id,opener,photoIndex=null){
+  lastProjectButton=opener;const p=window.portfolioProjects.find(p=>p.id===id);galleryProject=p.photos?p:null;galleryIndex=photoIndex??Number(document.querySelector('[data-carousel="'+id+'"]')?.dataset.slideIndex||0);
+  $('#case-dialog').classList.toggle('photo-dialog',!!galleryProject);
+  if(galleryProject)renderGalleryPhoto();
+  else $('#case-content').innerHTML='<span class="case-label">'+p.category+' · Illustrative concept</span><h2 class="case-title" id="case-title">'+p.title+'</h2><p class="case-intro">'+p.description+'</p><p class="case-note">This is a sample case study showing how a project could be presented. The process below is proposed; it does not represent completed research or measured results. Numbers in the concept artwork are illustrative.</p><div class="case-block"><h3>The question</h3><p>'+p.objective+'</p></div><div class="case-block"><h3>A possible approach</h3><ul>'+p.approach.map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="case-block"><h3>Planned outputs</h3><p>'+p.deliverables+'</p></div><div class="case-block"><h3>What comes next</h3><p>'+p.reflection+'</p></div>';
+  $('#case-dialog').showModal();$('#case-dialog').scrollTop=0;document.body.style.overflow='hidden';
+}
+document.querySelectorAll('[data-project]').forEach(btn=>btn.addEventListener('click',()=>openProject(btn.dataset.project,btn)));
+document.querySelectorAll('[data-photo]').forEach(btn=>btn.addEventListener('click',()=>openProject(btn.dataset.photo,btn,Number(btn.dataset.photoIndex))));
+function stepPhoto(step){if(!galleryProject)return;galleryIndex=(galleryIndex+step+galleryProject.photos.length)%galleryProject.photos.length;renderGalleryPhoto();}
+$('#case-dialog').addEventListener('click',e=>{const button=e.target.closest('[data-gallery-step]');if(button){const step=Number(button.dataset.galleryStep);stepPhoto(step);$('#case-dialog').querySelector('[data-gallery-step="'+step+'"]').focus();}});
+$('#case-dialog').addEventListener('keydown',e=>{if(!galleryProject||galleryProject.photos.length<2)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();stepPhoto(e.key==='ArrowRight'?1:-1);$('.close-dialog').focus();}});
+$('.close-dialog').addEventListener('click',()=>$('#case-dialog').close());$('#case-dialog').addEventListener('click',e=>{if(e.target===$('#case-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});$('#case-dialog').addEventListener('close',()=>{document.body.style.overflow='';lastProjectButton?.focus()});
+$('.menu-button').addEventListener('click',()=>{const open=$('#navigation').classList.toggle('open');$('.menu-button').setAttribute('aria-expanded',open);$('.menu-button').textContent=open?'Close':'Menu'});document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{$('#navigation').classList.remove('open');$('.menu-button').setAttribute('aria-expanded','false');$('.menu-button').textContent='Menu'}));
+function preference(key,value){try{if(value===undefined)return localStorage.getItem(key);localStorage.setItem(key,value)}catch{}}
+function setTheme(dark){document.body.classList.toggle('dark',dark);$('#theme').setAttribute('aria-pressed',dark);$('#theme').setAttribute('aria-label',`Switch to ${dark?'light':'dark'} mode`);document.querySelector('meta[name="theme-color"]').content=dark?'#161613':'#e9e9e6'}setTheme(preference('portfolio-theme')==='dark');$('#theme').addEventListener('click',()=>{const dark=!document.body.classList.contains('dark');setTheme(dark);preference('portfolio-theme',dark?'dark':'light')});
+let motion=preference('portfolio-motion')!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setMotion(){document.documentElement.classList.toggle('no-motion',!motion);$('#motion').setAttribute('aria-checked',motion);document.dispatchEvent(new CustomEvent('portfolio:motion',{detail:{enabled:motion}}))}setMotion();$('#motion').addEventListener('click',()=>{motion=!motion;setMotion();preference('portfolio-motion',motion?'on':'off')});
+$('#copy-email').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(email);$('#copy-status').textContent='Copied!'}catch{$('#copy-status').textContent='Select the email address above to copy it.'}setTimeout(()=>$('#copy-status').textContent='',4500)});$('#year').textContent=new Date().getFullYear();
+const drawing=$('#drawing'),dc=drawing.getContext('2d');let painting=false,inkColor='#242523',prev=null,strokes=[],currentStroke=null;
+function strokeLine(a,b,color){dc.strokeStyle=color;dc.lineWidth=2.5;dc.lineCap='round';dc.lineJoin='round';dc.beginPath();dc.moveTo(a.x*drawing.clientWidth,a.y*drawing.clientHeight);dc.lineTo(b.x*drawing.clientWidth,b.y*drawing.clientHeight);dc.stroke()}
+function resizeDrawing(){const r=drawing.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,2);drawing.width=r.width*ratio;drawing.height=r.height*ratio;dc.setTransform(ratio,0,0,ratio,0,0);strokes.forEach(s=>s.points.forEach((p,i)=>{if(i)strokeLine(s.points[i-1],p,s.color)}))}
+function drawPoint(e){const r=drawing.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
+drawing.addEventListener('pointerdown',e=>{painting=true;prev=drawPoint(e);currentStroke={color:inkColor,points:[prev]};strokes.push(currentStroke);drawing.setPointerCapture(e.pointerId);$('.drawing-wrap').classList.add('drawn');strokeLine(prev,{x:prev.x+.001,y:prev.y+.001},inkColor)});drawing.addEventListener('pointermove',e=>{if(!painting)return;const p=drawPoint(e);strokeLine(prev,p,inkColor);currentStroke.points.push(p);prev=p});function finishStroke(){painting=false;prev=null;currentStroke=null}drawing.addEventListener('pointerup',finishStroke);drawing.addEventListener('pointercancel',finishStroke);$('#clear-drawing').addEventListener('click',()=>{strokes=[];dc.clearRect(0,0,drawing.width,drawing.height);$('.drawing-wrap').classList.remove('drawn')});document.querySelectorAll('[data-color]').forEach(btn=>btn.addEventListener('click',()=>{inkColor=btn.dataset.color;document.querySelectorAll('[data-color]').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',b===btn)})}));window.addEventListener('resize',resizeDrawing);resizeDrawing();
